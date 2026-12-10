@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Praktikum IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 40, "left": -120, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_base", "top": -80, "left": 150, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_shoulder", "top": 10, "left": 150, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_elbow", "top": 100, "left": 150, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_gripper", "top": 190, "left": 150, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_home",
+      "top": 270,
+      "left": -120,
+      "attrs": { "color": "blue", "label": "HOME" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "limit_sw",
+      "top": 270,
+      "left": -10,
+      "attrs": { "label": "LIMIT" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "servo_base:GND", "esp:GND.1", "black", [ "h-40", "v240" ] ],
+    [ "servo_base:V+", "esp:5V", "red", [ "h-50", "v260" ] ],
+    [ "servo_base:PWM", "esp:D13", "orange", [ "h-340", "v190" ] ],
+    [ "servo_shoulder:GND", "esp:GND.1", "black", [ "h-40", "v150" ] ],
+    [ "servo_shoulder:V+", "esp:5V", "red", [ "h-50", "v170" ] ],
+    [ "servo_shoulder:PWM", "esp:D14", "yellow", [ "h-320", "v90" ] ],
+    [ "servo_elbow:GND", "esp:GND.1", "black", [ "h-40", "v60" ] ],
+    [ "servo_elbow:V+", "esp:5V", "red", [ "h-50", "v80" ] ],
+    [ "servo_elbow:PWM", "esp:D27", "green", [ "h-300", "v-10" ] ],
+    [ "servo_gripper:GND", "esp:GND.1", "black", [ "h-40", "v-30" ] ],
+    [ "servo_gripper:V+", "esp:5V", "red", [ "h-50", "v-10" ] ],
+    [ "servo_gripper:PWM", "esp:D26", "blue", [ "h-280", "v-110" ] ],
+    [ "btn_home:1.l", "esp:D32", "cyan", [ "v-40", "h-30" ] ],
+    [ "btn_home:2.l", "esp:GND.2", "black", [ "v-20", "h110" ] ],
+    [ "limit_sw:2", "esp:D33", "purple", [ "v-50", "h-130" ] ],
+    [ "limit_sw:3", "esp:GND.2", "black", [ "v-54.4", "h-140.3", "v-60.6" ] ]
+  ],
+  "dependencies": {}
+}
